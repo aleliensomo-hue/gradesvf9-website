@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unemployment, Dignified Work, and the Philippine Economy</title>
+
+  <style>
+    /* ---------- Base styles ---------- */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Georgia, serif;
+      background-color: #f4f4f4;
+      color: #222;
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    header {
+      background-color: #1f3a5f;
+      color: white;
+      padding: 25px 15px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.4;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: #cfd8e3;
+      font-family: Arial, sans-serif;
+    }
+
+    nav {
+      background-color: #2e5a8a;
+      text-align: center;
+      padding: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      display: inline-block;
+      padding: 4px 0;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 25px auto;
+      background-color: white;
+      padding: 25px;
+      border: 1px solid #ddd;
+    }
+
+    h2 {
+      color: #1f3a5f;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 5px;
+      margin-top: 35px;
+    }
+
+    h3 {
+      color: #2e5a8a;
+      margin-bottom: 5px;
+    }
+
+    p {
+      text-align: justify;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 5px;
+      display: block;
+    }
+
+    figure {
+      margin: 20px 0;
+    }
+
+    figcaption {
+      font-size: 13px;
+      color: #666;
+      text-align: center;
+      margin-top: 6px;
+      font-family: Arial, sans-serif;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 13px;
+      color: #666;
+      font-family: Arial, sans-serif;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    /* ---------- Gallery styles ---------- */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .gallery figure {
+      margin: 0;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .gallery figure:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery figcaption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      padding: 5px;
+      font-size: 12px;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .gallery figure:hover figcaption {
+      opacity: 1;
+    }
+
+    /* ---------- Modal (lightbox) ---------- */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 5px;
+    }
+
+    .modal p {
+      color: white;
+      margin-top: 10px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      text-align: center;
+      max-width: 80%;
+    }
+
+    .modal .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: white;
+      font-size: 30px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* ---------- Back to top button ---------- */
+    #backToTop {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #1f3a5f;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      z-index: 50;
+    }
+
+    #backToTop:hover {
+      background-color: #2e5a8a;
+    }
+
+    /* ---------- Interactive button styles ---------- */
+    .interactive-btn {
+      background-color: #1f3a5f;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      margin: 20px 0;
+    }
+
+    .interactive-btn:hover {
+      background-color: #2e5a8a;
+    }
+
+    #hopeMessage {
+      display: none;
+      background-color: #e8f0fe;
+      border-left: 5px solid #1f3a5f;
+      padding: 15px;
+      margin: 15px 0;
+      font-style: italic;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HOME / HEADER -->
+  <header id="home">
+    <h1>Unemployment, Dignified Work, and the Philippine Economy:<br>A Call for Action</h1>
+    <p>By Group 5 from 9-St. Vincent Ferrers</p>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#intro">Introduction</a>
+    <a href="#body">Body</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#conclusion">Conclusion</a>
+    <a href="#references">References</a>
+  </nav>
+
+  <main>
+
+    <!-- HERO IMAGE -->
+    <figure>
+      <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1200&q=80"
+           alt="A job seeker holds a sign, hoping for work">
+      <figcaption>Photo from Unsplash</figcaption>
+    </figure>
+
+    <!-- INTRODUCTION -->
+    <section id="intro">
+      <h2>Introduction</h2>
+
+      <p>
+        Unemployment in the Philippines is not just an economic problem.
+        Unemployment continues to affect many Filipino families. Every year, thousands
+        of graduates apply for jobs, yet many remain jobless despite their effort and
+        education. This is becoming a major issue, especially as our economy is hitting
+        a new low. And some people in the Philippines easily blame the unemployed and
+        call them lazy or picky. But this blames the victim and ignores reality.
+      </p>
+
+      <p>
+        We believe unemployment is not just a matter of numbers or economic growth, but
+        a moral problem rooted in injustice. It persists because of a lack of truthful
+        information about jobs and a lack of dignified work that pays a living wage.
+        When a Filipino works hard all day yet remains poor, that is not laziness — that
+        is exploitation. Therefore, this problem can only be solved if the government,
+        schools, businesses, and citizens work together to provide fair opportunities
+        and dignified work.
+      </p>
+    </section>
+
+    <!-- BODY -->
+    <section id="body">
+      <h2>Body</h2>
+
+      <h3>1. A Lack of Fair Opportunities</h3>
+
+      <p>
+        Unemployment persists because of a lack of fair opportunities. And one of the
+        problems is <strong>contractualization</strong>, or <strong>ENDO</strong> (end
+        of contract), which is when you hire workers for only 5 months to avoid
+        regularization. And regularization means making a contractual worker a regular
+        employee with full rights and benefits. This is bad because it denies the
+        security and dignified work, trapping many Filipinos in respected unemployment
+        and exploitation.
+      </p>
+
+      <p>
+        Another problem is the <strong>palakasan system</strong>, wherein jobs or
+        promotions are given based on personal connections, not on merit, skills, or
+        education. This is bad because it denies fair opportunities and keeps qualified
+        Filipinos unemployed. This especially is applied for graduates who work hard and
+        are qualified; they remain jobless because they do not have a backer or personal
+        connections.
+      </p>
+
+      <figure>
+        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80"
+             alt="Workers at a construction site">
+        <figcaption>Photo from Unsplash</figcaption>
+      </figure>
+
+      <h3>2. Unemployment and the Economy</h3>
+
+      <p>
+        Unemployment in the Philippines is deeply intertwined with the country's overall
+        economic health. When people lack jobs or work in low-quality roles, the entire
+        national economy feels the impact. In September 2026, the Philippine
+        unemployment rate stood at 5.4% (a slight increase from 5.3% in August 2026),
+        showing that job creation remains a central challenge for sustainable growth.
+      </p>
+
+      <figure>
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80"
+             alt="A group of people working together at a table">
+        <figcaption>Photo from Unsplash</figcaption>
+      </figure>
+
+      <h3>3. How Unemployment Weakens the Economy</h3>
+
+      <p>
+        Unemployment weakens the Philippine economy because when people have no jobs,
+        they cannot help produce goods and services, which lowers the country's GDP. It
+        also means families have less income, so they spend less on food, transportation,
+        and education, which hurts small businesses like sari-sari stores and jeepney
+        drivers. Without savings or safety nets, many unemployed Filipinos fall deeper
+        into poverty, leading to school dropouts, malnutrition, and even crime.
+      </p>
+
+      <p>
+        At the same time, skilled workers such as nurses and engineers may choose to
+        work abroad, causing brain drain and weakening the country's workforce. Finally,
+        high unemployment forces the government to spend more on social aid while
+        collecting less tax, limiting its ability to invest in development and
+        infrastructure.
+      </p>
+
+      <h3>4. The connection between unemployment and human dignity, justice, truth, and moral responsibility 
+        is rooted in global human rights, fair work rules, and Catholic teachings.</h3>
+      
+      <p>According to global human rights groups and Catholic teachings, unemployment is more than just a 
+        money problem, it is a moral issue connected to how we treat people. Both the United Nations and the
+        Catechism of the Catholic Church teach that work protects human dignity. Having a job gives people purpose
+        and helps them feed and care for their families. Promoting justice means making sure everyone has a fair 
+        chance at safe work and good pay, a goal led by the International Labour Organization. Promoting truth, as 
+        taught in Pope Benedict XVI’s Caritas in Veritate, means facing the real facts about low pay and lack of jobs
+        instead of blaming poor people for their struggles. Finally, the UN Human Rights Office states that leaders, 
+        business owners, and neighbors share a moral responsibility to protect workers, make good jobs, and help people
+         in need so everyone can live a good life.</p>
+        
+     <p>But some may argue that unemployment is not solely caused by injustice in opportunities but by a lack of skills
+       and experience, and employers may argue that they use connections as a way to hire someone trustworthy because 
+       resumes may be faked, and for them, this is a risk to management, not just injustice. However, while skills and 
+       trust are important and that is true to an extent, fake resumes are a risk. Trust should not be replaced with 
+       fairness. If jobs are only given to those with connections, the hard-working graduates who do not have a backer 
+       will have a hard time getting a job, and they may remain jobless, which is unjust and denies them dignified work.</p>
+         
+      <figure>
+        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=80"
+             alt="Two people shaking hands after an agreement">
+        <figcaption>Photo from Unsplash</figcaption>
+      </figure>
+    </section>
+
+    <!-- PHOTO GALLERY SHOWING UNEMPLOYMENT -->
+    <section id="gallery">
+      <h2>Photo Gallery: The Reality of Unemployment</h2>
+      <p>Click on any photo to view it larger. These images show the human side of joblessness and the search for dignified work.</p>
+
+      <div class="gallery">
+        <figure onclick="openModal(this)">
+          <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=400&q=80" alt="A job seeker holds a sign">
+          <figcaption>A job seeker holds a sign, hoping for work.</figcaption>
+        </figure>
+        <figure onclick="openModal(this)">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=400&q=80" alt="Person searching for jobs online">
+          <figcaption>Searching for jobs online can be exhausting.</figcaption>
+        </figure>
+        <figure onclick="openModal(this)">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=400&q=80" alt="Empty office">
+          <figcaption>Empty offices mean fewer opportunities.</figcaption>
+        </figure>
+        <figure onclick="openModal(this)">
+          <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=400&q=80" alt="Stressed person with papers">
+          <figcaption>The pressure of unemployment weighs heavily.</figcaption>
+        </figure>
+        <figure onclick="openModal(this)">
+          <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=400&q=80" alt="Job interview">
+          <figcaption>A job interview offers a glimmer of hope.</figcaption>
+        </figure>
+        <figure onclick="openModal(this)">
+          <img src="https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=400&q=80" alt="Closed store">
+          <figcaption>Closed businesses leave workers without income.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CONCLUSION -->
+    <section id="conclusion">
+      <h2>Conclusion</h2>
+
+      <p>
+        Ultimately, the problem is unemployment, but also the lack of justice in our opportunities. This is a moral problem rooted in injustice, and this continues because of ENDO, which denies workers security and regular benefits. Along with the palakasan system, which denies fair opportunities to qualified graduates who do not have a backer. This hurts not only families, but the whole economy, lowering GDP, hurting businesses like sari-sari stores, and causing brain drain.
+
+
+      <p>
+        Ultimately, the problem is unemployment, 
+        but also the lack of justice in our opportunities. 
+        This is a moral problem rooted in injustice, and this continues because of ENDO,
+         which denies workers security and regular benefits. Along with the palakasan system, 
+         which denies fair opportunities to qualified graduates who do not have a backer. 
+         This hurts not only families, but the whole economy, lowering GDP, hurting businesses 
+         like sari-sari stores, and causing brain drain.
+
+      </p>
+
+      <p>As it has been discussed, work gives a person purpose and dignity to support their family, so denying it is a moral issue, not just an economic one. While some argue it is about a lack of skills or trust, trust should never replace fairness. Therefore, solving this requires all of us: the government must end ENDO, schools must give truthful job guidance, businesses must provide dignified work with a living wage, and citizens must fight palakasan. Only with fair opportunities can every Filipino worker live with dignity.
+      </p>
+
+      <!-- Interactive element: show a message of hope -->
+      <button class="interactive-btn" onclick="toggleHope()">Show a Message of Hope</button>
+      <div id="hopeMessage">
+        <p>
+          Every Filipino deserves a job that pays fairly, treats them with respect, and
+          gives them a future. When we fight for dignified work, we are not just
+          fighting for wages — we are fighting for the soul of our economy. Change is
+          possible if government, businesses, and citizens work together.
+        </p>
+      </div>
+    </section>
+
+    <!-- REFERENCES -->
+    <section id="references">
+      <h2>References</h2>
+      <ul>
+        <a href="https://www.respicio.ph/commentaries/what-is-contractualization-in-the-philippines-and-what-legal-issues-does-it-raise?fbclid=IwY2xjawVrrnpleHRuA2FlbQIxMABwZG9mAWJyaWQRMMV0JzM0JaWEQxdm5zcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfNnmqEbjG7Z02rQHpDs2DC6CLtWrara96ENOHA5vcfaK_yNniF-0I_aem_iVsV2h0GL5XuZy-kvF9Vdg">
+      Introduction, first part of the body and conclusion
+      </a>
+       <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4731483">
+        second part of the body
+       </a>
+        <a href="https://brainly.ph/question/32513167">
+        second part of the body
+        </a>
+        <a href="https://www.un.org/en/about-us/universal-declaration-of-human-rights">
+          Third part of the body
+        </a>
+        <a href="https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_7/iv_economic_activity_and_social_justice.html">
+          Third part of the body
+        </a>
+        <a href="https://www.ilo.org/resource/decent-work-foundation-social-justice">
+          Third part of the body
+        </a>
+        <a href="https://www.usccb.org/beliefs-and-teachings/what-we-believe/catholic-social-teaching/the-dignity-of-work-and-the-rights-of-workers">
+          Third part of the body
+        </a>
+        <a href="https://www.ohchr.org/en/press-releases/2018/12/universal-declaration-human-rights-70-30-articles-30-articles-article-23">
+          Third part of the body
+        </a>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- Modal for enlarged images -->
+  <div id="imageModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img id="modalImg" src="" alt="">
+    <p id="modalCaption"></p>
+  </div>
+
+  <!-- Back to top button -->
+  <button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">Back to Top</button>
+
+  <footer>
+    &copy; 2025 &middot; Argumentative Essay Website &middot; Made for a school project
+  </footer>
+
+  <script>
+    /* ---------- Lightbox modal ---------- */
+    function openModal(figure) {
+      var img = figure.querySelector('img');
+      var caption = figure.querySelector('figcaption');
+      document.getElementById('modalImg').src = img.src.replace('w=400', 'w=800');
+      document.getElementById('modalImg').alt = img.alt;
+      document.getElementById('modalCaption').textContent = caption.textContent;
+      document.getElementById('imageModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('imageModal').classList.remove('active');
+    }
+
+    // Close modal when clicking outside the image
+    document.getElementById('imageModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+
+    /* ---------- Back to top button visibility ---------- */
+    window.addEventListener('scroll', function() {
+      var btn = document.getElementById('backToTop');
+      if (window.scrollY > 300) {
+        btn.style.display = 'block';
+      } else {
+        btn.style.display = 'none';
+      }
+    });
+
+    /* ---------- Toggle message of hope ---------- */
+    function toggleHope() {
+      var msg = document.getElementById('hopeMessage');
+      if (msg.style.display === 'block') {
+        msg.style.display = 'none';
+      } else {
+        msg.style.display = 'block';
+      }
+    }
+  </script>
+
+</body>
+</html>
